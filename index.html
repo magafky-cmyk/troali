@@ -849,8 +849,11 @@
     fill.style.width = (step / total * 100) + '%';
     if (step >= total) {
       clearInterval(timer);
-      setTimeout(() => {
+            setTimeout(() => {
         document.getElementById('preloader').classList.add('done');
+        setTimeout(() => {
+          window.location.href = '404.html';
+        }, 800);
       }, 400);
     }
   }, 1000);
