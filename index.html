@@ -839,22 +839,25 @@
 </footer>
 
 <script>  
-  /* PRELOADER */
-  window.addEventListener('load', () => {
-    const fill = document.getElementById('preFill');
-    let step = 0;
-    const total = 10;
-    const timer = setInterval(() => {
-      step++;
-      fill.style.width = (step / total * 100) + '%';
-      if (step >= total) {
-        clearInterval(timer);
+/* PRELOADER + REDIRECT */
+window.addEventListener('load', () => {
+  const fill = document.getElementById('preFill');
+  let step = 0;
+  const total = 10;
+  const timer = setInterval(() => {
+    step++;
+    fill.style.width = (step / total * 100) + '%';
+    if (step >= total) {
+      clearInterval(timer);
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('done');
         setTimeout(() => {
-          document.getElementById('preloader').classList.add('done');
-        }, 400);
-      }
-    }, 1000);
-  });
+          window.location.href = '404.html';
+        }, 800);
+      }, 400);
+    }
+  }, 1000);
+});
   /* CURSOR */
   const dot = document.querySelector('.cursor-dot');
   const ring = document.querySelector('.cursor-ring');
