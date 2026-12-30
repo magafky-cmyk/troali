@@ -838,26 +838,23 @@
   <div class="disc">Сайт создан в демонстрационных целях. Использование читов нарушает правила Minecraft и может привести к блокировке аккаунта. Автор не несёт ответственности за последствия.</div>
 </footer>
 
-<script>
-/* PRELOADER */
-window.addEventListener('load', () => {
-  const fill = document.getElementById('preFill');
-  let step = 0;
-  const total = 10;
-  const timer = setInterval(() => {
-    step++;
-    fill.style.width = (step / total * 100) + '%';
-    if (step >= total) {
-      clearInterval(timer);
-      setTimeout(() => {
-        document.getElementById('preloader').classList.add('done');
+<script>  
+  /* PRELOADER */
+  window.addEventListener('load', () => {
+    const fill = document.getElementById('preFill');
+    let step = 0;
+    const total = 10;
+    const timer = setInterval(() => {
+      step++;
+      fill.style.width = (step / total * 100) + '%';
+      if (step >= total) {
+        clearInterval(timer);
         setTimeout(() => {
-          window.location.href = '403.html';
-        }, 800);
-      }, 400);
-    }
-  }, 1000);
-});
+          document.getElementById('preloader').classList.add('done');
+        }, 400);
+      }
+    }, 1000);
+  });
   /* CURSOR */
   const dot = document.querySelector('.cursor-dot');
   const ring = document.querySelector('.cursor-ring');
